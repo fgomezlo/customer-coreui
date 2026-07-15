@@ -1,0 +1,32 @@
+// Here you can add other styles
+
+// custom .chartjs-tooltip-body-item padding
+@use "charts";
+
+// custom tweaks for scrollbar styling (wip)
+@use "scrollbar";
+
+ // custom calendar today cell color
+.calendar-cell.today {
+  --cui-calendar-cell-today-color: var(--cui-info) !important;
+}
+
+// custom select week cursor pointer
+.select-week .calendar-row.current {
+  cursor: pointer;
+}
+
+
+.login-bg {
+  background-image: url("../assets/images/login/bg-login.jpg");
+  background-position: center center;
+}
+
+.logo-img {
+  width: 256px;
+  height: 117px;
+}
+
+.login-card-opacity {
+  background-color: rgba(255,255,255,.8) !important;
+}

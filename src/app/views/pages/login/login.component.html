@@ -1,0 +1,118 @@
+<div class="bg-light dark:bg-transparent min-vh-100 d-flex flex-row align-items-center login-bg">
+  <c-container breakpoint="md">
+    <c-row class="justify-content-center m-5">
+      <c-col lg="10" xl="8">
+        <c-card class="p-4 bg-light login-card-opacity">
+
+          <img cCardImg="top" class="m-auto logo-img" src="../../../../assets/brand/logo.png">
+
+          <c-card-body>
+            <c-toaster placement="top-end" [style.display]="toastMessage() ? 'block' : 'none'">
+              <c-toast [autohide]="true" [fade]="true" [visible]="!!toastMessage()" color="{{ toastColor() }}">
+                <c-toast-header>Respuesta</c-toast-header>
+                <c-toast-body>{{ toastMessage() }}</c-toast-body>
+              </c-toast>
+            </c-toaster>
+
+            <form cForm [formGroup]="loginForm" (ngSubmit)="submit()">
+              <h1 class="text-center">Autenticación de usuario</h1>
+              <c-input-group class="mb-3">
+                <span cInputGroupText class="bg-primary text-light">
+                  <svg cIcon name="cilUser"></svg>
+                </span>
+                <input
+                  autoComplete="username"
+                  cFormControl
+                  formControlName="username"
+                  placeholder="Usuario"
+                />
+              </c-input-group>
+              <c-input-group class="mb-4">
+                <span cInputGroupText class="bg-primary text-light">
+                  <svg cIcon name="cilLockLocked"></svg>
+                </span>
+                <input
+                  autoComplete="current-password"
+                  cFormControl
+                  formControlName="password"
+                  placeholder="Contraseña"
+                  type="password"
+                />
+              </c-input-group>
+              <c-row>
+                <c-col xs="12" class="d-flex justify-content-center">
+                  <ngx-recaptcha2
+                    #captchaElem
+                     [id]="'loginRecaptcha'"
+                    [siteKey]="siteKey"
+                    formControlName="recaptcha">
+                  </ngx-recaptcha2>
+                </c-col>
+              </c-row>
+              <c-row>
+                <c-col xs="12" class="text-center pt-3">
+                  <button cButton class="px-4" color="primary" type="submit" [disabled]="loading()">
+                    @if (loading()) {
+                      <c-spinner size="sm" class="me-2" aria-hidden="true" />
+                    }
+                    <span>{{ loading() ? 'Procesando...' : 'Ingresar' }}</span>
+                  </button>
+                </c-col>
+                <c-col class="text-center" xs="12">
+                  <button cButton class="px-0" color="link" type="button" (click)="openForgotPasswordModal()">
+                    Olvidé mi contraseña
+                  </button>
+                </c-col>
+              </c-row>
+            </form>
+          </c-card-body>
+        </c-card>
+      </c-col>
+      <c-col lg="10" xl="8">
+        <address class="text-light pt-2 text-center small ">
+          All Packs Freight Cargo, Inc. <br>
+          8254 NW 14th Street, Doral, FL 33126<br>
+          © {{currentYear}} All Packs Freight Cargo Inc. All rights reserved.<br>
+          Powered by Softecca®
+        </address>
+      </c-col>
+    </c-row>
+  </c-container>
+</div>
+<c-modal id="forgotPasswordModal" [visible]="forgotPasswordVisible" (visibleChange)="forgotPasswordVisible = $event">
+              <c-modal-header>
+                <h5 cModalTitle>Recuperar contraseña</h5>
+                <button (click)="closeForgotPasswordModal()" cButtonClose></button>
+              </c-modal-header>
+              <c-modal-body>
+                <form cForm [formGroup]="forgotPasswordForm" (ngSubmit)="submitForgotPassword()">
+                  <c-input-group class="mb-3">
+                    <span cInputGroupText class="bg-primary text-light">
+                      <svg cIcon name="cilUser"></svg>
+                    </span>
+                    <input
+                      autoComplete="username"
+                      cFormControl
+                      formControlName="customerCode"
+                      placeholder="Ingrese su codigo de cliente"
+                    />
+                  </c-input-group>
+                  <div class="d-flex justify-content-center mb-3">
+                    <ngx-recaptcha2
+                      #forgotCaptchaElem
+                      [id]="'forgotPasswordRecaptcha'"
+                      [siteKey]="siteKey"
+                      formControlName="forgotRecaptcha">
+                    </ngx-recaptcha2>
+                  </div>
+                </form>
+              </c-modal-body>
+              <c-modal-footer>
+                <button (click)="closeForgotPasswordModal()" cButton color="secondary" type="button">
+                  Cancelar
+                </button>
+                <button (click)="submitForgotPassword()" cButton color="primary" type="button">
+                  Enviar
+                </button>
+              </c-modal-footer>
+            </c-modal>
