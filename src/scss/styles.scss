@@ -9,6 +9,9 @@
 // Import Chart.js custom tooltips styles
 @use "@coreui/chartjs/scss/coreui-chartjs";
 
+// Font Awesome free icon classes for sidebar/menu icons.
+@use "@fortawesome/fontawesome-free/css/all.min.css";
+
 // Custom styles for this theme
 @use "theme";
 
