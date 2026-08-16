@@ -5,13 +5,14 @@ import { catchError, tap } from 'rxjs/operators';
 import { Customer } from '../models/customer.model'
 import { AuthService } from './auth.service';
 import { RequestUiService } from './request-ui.service';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class CustomerService {
   private readonly http = inject(HttpClient);
   private readonly requestUi = inject(RequestUiService);
   private readonly authService = inject(AuthService);
-  private readonly baseUrl = 'http://localhost:3000/api/auth-customer.php';
+  private readonly baseUrl = environment.baseUri + environment.customerLogin ; //'/api/auth-customer.php';
 
   // signals that expose state to components
   readonly Customers = signal<Customer[]>([]);

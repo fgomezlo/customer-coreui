@@ -64,7 +64,7 @@ export class LoginComponent {
   private readonly customerService = inject(CustomerService);
   private readonly router = inject(Router);
 
-  protected readonly siteKey: string = environment['recaptcha-site-key'];
+  protected readonly siteKey: string = environment.recaptchaSiteKey;
 
   readonly loginForm = this.fb.nonNullable.group({
     username: ['', Validators.required],

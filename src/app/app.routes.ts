@@ -20,8 +20,8 @@ export const routes: Routes = [
         loadChildren: () => import('./views/dashboard/routes').then((m) => m.routes)
       },
       {
-        path: 'theme',
-        loadChildren: () => import('./views/theme/routes').then((m) => m.routes)
+        path: 'notify-order',
+        loadChildren: () => import('./views/notify-order/routes').then((m) => m.routes)
       }
     ]
   },

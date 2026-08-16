@@ -17,6 +17,30 @@ export class AuthService {
     );
   }
 
+  getUserCode(): string | null {
+    const payload = this.getTokenPayload();
+    return (
+      payload?.['codigo'] ??
+      payload?.['customer_code'] ??
+      payload?.['customerCode'] ??
+      null
+    );
+  }
+
+  getUserAddress(): string | null {
+    const payload = this.getTokenPayload();
+    return (
+      payload?.['direccion'] ??
+      null
+    );
+  }
+
+  getUserDisplayName(): string {
+    const userName = this.getUserName();
+    const userCode = this.getUserCode();
+    return userCode ? `${userName} (${userCode})` : userName;
+  }
+
   getToken(): string | null {
     return localStorage.getItem(this.storageKey);
   }

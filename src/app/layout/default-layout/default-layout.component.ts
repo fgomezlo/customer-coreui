@@ -1,10 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { NgScrollbar } from 'ngx-scrollbar';
 
 import { IconDirective } from '@coreui/icons-angular';
 import {
+  CardBodyComponent,
+  CardComponent,
+  CardHeaderComponent,
+  ColComponent,
   ContainerComponent,
+  RowComponent,
   ShadowOnScrollDirective,
   SidebarBrandComponent,
   SidebarComponent,
@@ -17,6 +22,8 @@ import {
 
 import { DefaultFooterComponent, DefaultHeaderComponent } from './';
 import { navItems } from './_nav';
+import { AuthService } from '../../services/auth.service';
+import { environment } from '../../../environments/environment';
 
 function isOverflown(element: HTMLElement) {
   return (
@@ -38,6 +45,11 @@ function isOverflown(element: HTMLElement) {
     SidebarToggleDirective,
     SidebarTogglerDirective,
     ContainerComponent,
+    RowComponent,
+    ColComponent,
+    CardComponent,
+    CardHeaderComponent,
+    CardBodyComponent,
     DefaultFooterComponent,
     DefaultHeaderComponent,
     NgScrollbar,
@@ -47,5 +59,12 @@ function isOverflown(element: HTMLElement) {
   ]
 })
 export class DefaultLayoutComponent {
+
+  readonly #authService = inject(AuthService);
+  readonly userName = computed(() => this.#authService.getUserDisplayName());
+  readonly userAddress = computed(() => this.#authService.getUserAddress());
+  public readonly environment = environment;
+  
+  
   public navItems = [...navItems];
 }
